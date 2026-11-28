@@ -1,4 +1,3 @@
-//************** SPECIF CRUD ********
 
 window.onload=function(){
 	(document.getElementById("btnUpload"))
@@ -16,12 +15,24 @@ function postNews(){
 function objectFromInput(){
 	let title = (document.getElementById("inputTitle")).value;
 	let text = (document.getElementById("inputText")).value;
-	let image = (document.getElementById("inputImage")).value;
+
+	let imageFileInput = document.getElementById("imageFile");
+	let f = null;
+	let fileName = "?";
+	try{
+		f= imageFileInput.files[0];
+	}catch(err){
+		console.log("err="+err)
+	}
+
+	if(f){
+		fileName = f.name;
+	}
 
 	document.getElementById("spanMsg").innerHTML="";
 	let obj = { title : title,
 		text : text,
-		image : image
+		image : fileName
 	};
 	return obj;
 }
@@ -31,15 +42,15 @@ function makeFetchPostWithUploadRequest(wsUrl,objectJson) {
 
 	let formData = new FormData();
 
-	formData.append('news', objectJson);
-	formData.append('file', null);
+	formData.append('news',
+		new Blob([objectJson] , {type: "application/json"})
+	);
+	let imageFileInput = document.getElementById("imageFile");
+	formData.append('imageFile', imageFileInput.files[0]);
 
 	fetch(wsUrl, {
 		method: 'POST',
-		headers: {
-			'Accept': 'application/json',
-			'Content-Type': 'multipart/form-data'
-		},
+		// Laissez le navigateur définir lui-même le Content-Type (multipart/form-data )et la boundary
 		body: formData
 	})
 		.then(function (response) {
@@ -47,7 +58,7 @@ function makeFetchPostWithUploadRequest(wsUrl,objectJson) {
 				console.log("status="+response.status);
 			} else {
 				response.json().then(function (data) {
-					console.log("response="+data)
+					console.log("response="+JSON.stringify(data))
 				});
 			}
 		});

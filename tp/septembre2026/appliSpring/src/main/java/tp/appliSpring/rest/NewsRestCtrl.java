@@ -24,16 +24,22 @@ public class NewsRestCtrl {
 
     private final Path uploadDir = Paths.get("uploads");
 
+    /*
+    either @RequestPart("news") String jsonNews (to process with jackson databind),
+    either @RequestPart("news") News news (if application/json mime type is set by client for this part)
+      formData.append('news', new Blob([objectAsJsonString] , {type: "application/json"}));
+     */
+
     @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Map<String, String>> uploadFile(
-            /* @RequestParam("...") or RequestPart("...") */
-            @RequestParam("news") String news  /*News news,*/,
-            @RequestParam("imageFile") String imageFile /*MultipartFile file*/
+            /* @RequestParam("...") may be ok with only one part , RequestPart("...") is better for multipart */
+            @RequestPart("news") News news,
+            @RequestPart("imageFile") /*String imageFile*/ MultipartFile imageFile
         ) {
       log.debug("news="+news);
-      log.debug("imageFile="+imageFile);
-        /*
-        if (file.isEmpty()) {
+      log.debug("imageFile="+imageFile.toString());
+
+        if (imageFile.isEmpty()) {
             return ResponseEntity.badRequest()
                     .body(Map.of("error", "File is empty"));
         }
@@ -44,12 +50,12 @@ public class NewsRestCtrl {
             }
 
             // Sanitize filename to prevent path traversal attacks
-            String filename = Paths.get(file.getOriginalFilename()).getFileName().toString();
+            String filename = Paths.get(imageFile.getOriginalFilename()).getFileName().toString();
             Path targetPath = uploadDir.resolve(filename);
 
-            Files.copy(file.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(imageFile.getInputStream(), targetPath, StandardCopyOption.REPLACE_EXISTING);
 
-            return ResponseEntity.ok(Map.of(
+            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                     "message", "File uploaded successfully",
                     "filename", filename,
                     "news_title" , news.getTitle()
@@ -58,9 +64,7 @@ public class NewsRestCtrl {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Failed to store file"));
         }
-        */
 
-        return ResponseEntity.ok(Map.of("ok","ok"));
     }
 
 
