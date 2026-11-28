@@ -1,0 +1,24 @@
+<html>
+<head>
+<title>newsUpload</title>
+<script src="js/newsUpload.js"></script>
+</head>
+<body>
+  <h3>news upload</h3>
+  <form method="post" action="./rest/api-bank/v1/news/upload"
+		enctype="multipart/form-data">
+	<!--title: <input id="inputTitle" /> <br/>
+	text: <input id="inputText" /> <br/> <br/>-->
+	  <label>news :</label> <input type="text" name="news" />  <br/>
+	  <label>image:</label> <input  type=file" name="imageFile" accept="image/*" placeholder="Choose a file..." /> <br/>
+	  <button type="submit">Send</button>
+  </form>
+  <!--
+	<button id="btnUpload">upload</button> &nbsp;
+	  -->
+	<hr/>
+    <span id="spanMsg"></span>
+    <hr/>
+	<a href="index.html">retour vers index.html</a> <br/>
+</body>
+</html>

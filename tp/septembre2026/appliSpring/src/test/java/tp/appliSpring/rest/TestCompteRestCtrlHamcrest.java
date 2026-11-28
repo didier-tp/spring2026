@@ -2,6 +2,7 @@ package tp.appliSpring.rest;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.security.oauth2.server.resource.autoconfigure.web.OAuth2ResourceServerWebSecurityAutoConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -23,8 +24,9 @@ import java.util.List;
 
 
 //@ExtendWith(SpringExtension.class) //par defaut @WebMvcTest de Spring 7
-@WebMvcTest(CompteRestCtrl.class)
-public class TestCompteRestCtrl {
+@WebMvcTest(controllers = CompteRestCtrl.class,
+                excludeAutoConfiguration  = {  OAuth2ResourceServerWebSecurityAutoConfiguration.class })
+public class TestCompteRestCtrlHamcrest {
 
     @Autowired
     private MockMvc mvc;

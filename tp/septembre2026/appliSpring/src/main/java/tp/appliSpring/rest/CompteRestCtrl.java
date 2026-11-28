@@ -10,6 +10,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tp.appliSpring.entity.CompteEntity;
+import tp.appliSpring.exception.EntityNotFoundException;
 import tp.appliSpring.mapper.MyMapper;
 import tp.appliSpring.model.Compte;
 import tp.appliSpring.model.CompteToCreate;
@@ -112,12 +113,13 @@ public class CompteRestCtrl {
     //avec dans la partie "body" de la requête { "id" : null , "label" : "…." , "solde" : 50.0 } si model.Compte
     //ou mieux encore { "label" : "…." , "solde" : 50.0 } avec dto.CompteToCreate héritant de model.Compte
     @PostMapping("")
-    @PreAuthorize("hasAuthority('SCOPE_resource.write')")
+    //@PreAuthorize("hasAuthority('SCOPE_resource.write')")
     //public ResponseEntity<?> postCompte(/*@Valid*/ @RequestBody CompteToCreate obj) {
     public ResponseEntity<?> postCompte(@Valid @RequestBody Compte obj) {
-        CompteEntity compteEntityToSave = myMapper.compteToCompteEntity(obj);
-        CompteEntity savedObjEntity = serviceCompte.saveOrUpdate(compteEntityToSave); //avec id auto_incrémenté
-        Compte savedObj = myMapper.compteEntityToCompte(savedObjEntity);
+        Compte savedObj = null;
+            CompteEntity compteEntityToSave = myMapper.compteToCompteEntity(obj);
+            CompteEntity savedObjEntity = serviceCompte.saveOrUpdate(compteEntityToSave); //avec id auto_incrémenté
+            savedObj = myMapper.compteEntityToCompte(savedObjEntity);
         URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
@@ -148,4 +150,6 @@ public class CompteRestCtrl {
         //NO_CONTENT = 204 = OK mais sans message
         //exception handler may return NOT_FOUND or INTERNAL_SERVER_ERROR
     }
+
+
 }
