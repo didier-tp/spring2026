@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import tp.appliSpring.explicit.beans.*;
 
 @Configuration
+@PropertySource("classpath:exemples.properties")
 public class ExempleConfigExplicite {
 
     //A faire en Tp:
@@ -21,21 +22,33 @@ public class ExempleConfigExplicite {
     //et vraiante ...Maj si présence du profile "maj"
     //tester le comportement en activant ou pas de profile "maj" en début de main()
 
-    private String monPrefixe="#";
+    @Value("${preferences.prefixe:#}") // :valeur_par_defaut , :#
+    private String monPrefixe=null;
 
 
-    private String monSuffixe="#";
+    @Value("${preferences.suffixe:#}")
+    private String monSuffixe=null;
 
     @Bean
+    @Profile("!maj")
     public Prefixeur prefixeur(){
         return new PrefixeurBasic(monPrefixe);
     }
 
+    @Bean
+    @Profile("maj")
+    public Prefixeur prefixeurMaj(){
+        return new PrefixeurMaj(monPrefixe);
+    }
+
 
     @Bean
-    public Suffixeur suffixeur(){
-        return new SuffixeurBasic(monSuffixe);
-    }
+    @Profile("!maj")
+    public Suffixeur suffixeur(){  return new SuffixeurBasic(monSuffixe);    }
+
+    @Bean
+    @Profile("maj")
+    public Suffixeur suffixeurMaj(){  return new SuffixeurMaj(monSuffixe);   }
 
     @Bean
     public Encadreur encadreurSpring( Prefixeur prefixeurSpring , Suffixeur suffixeurSpring){

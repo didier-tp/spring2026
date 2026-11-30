@@ -6,15 +6,15 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
-//@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
+@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class CoordinateurAvecInjectionParConstructeur {
 	
-	private /*final*/ MonAfficheur monAfficheur; //référence vers afficheur à injecter
+	private final MonAfficheur monAfficheur; //référence vers afficheur à injecter
 	
-	private /*final*/ MonCalculateur monCalculateur;//référence vers calculateur à injecter
+	private final MonCalculateur monCalculateur;//référence vers calculateur à injecter
 
 
-
+/*
 	//version injectant par défaut les versions marquées vie @Primary
 	@Autowired
 	public CoordinateurAvecInjectionParConstructeur(
@@ -24,9 +24,12 @@ public class CoordinateurAvecInjectionParConstructeur {
 		this.monAfficheur = monAfficheur;
 		this.monCalculateur = monCalculateur;
 	}
+	*/
+
 
 	public CoordinateurAvecInjectionParConstructeur(){
 		//constructeur inutile pour introduire de la zizanie
+		monAfficheur=null; monCalculateur=null;
 	}
 
 

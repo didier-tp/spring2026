@@ -11,6 +11,8 @@ public class SpringAppWithExplicitConf {
 
 		//Choisir éventuellement des profiles à activer AVANT l'initialisation du context spring:
 		//en fixant la valeur de la propriété spring.profiles.active ou bien spring.profiles.default
+		//System.setProperty("spring.profiles.active","maj"); //ou de l'extérieur -Dspring.profiles.active=min,p1,p2 (en VM options)
+		System.setProperty("spring.profiles.default","maj"); //NB: spring.profiles.default (ici choix interne) moins prioritaire que spring.profiles.active (choix externe)
 
 		ApplicationContext contextSpring = new AnnotationConfigApplicationContext(ExempleConfigExplicite.class);
 		//contextSpring représente un ensemble de composants pris en charge par spring
