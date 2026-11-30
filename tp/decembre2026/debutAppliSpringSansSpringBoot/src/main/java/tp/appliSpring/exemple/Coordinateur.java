@@ -2,13 +2,14 @@ package tp.appliSpring.exemple;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 @Component
 public class Coordinateur {
 	
 
-	@Autowired
+	@Autowired @Qualifier("monAfficheurV2")
 	private MonAfficheur monAfficheur=null; //référence vers afficheur à injecter
 
 	/*
@@ -16,7 +17,7 @@ public class Coordinateur {
 	No qualifying bean of type 'tp.appliSpring.exemple.MonAfficheur' available:
        expected single matching bean but found 2: monAfficheurV1,monAfficheurV2
 	 */
-	@Autowired
+	@Autowired @Qualifier("monCalculateurDouble")
 	private MonCalculateur monCalculateur=null;//référence vers calculateur à injecter
 	
 	public Coordinateur(){

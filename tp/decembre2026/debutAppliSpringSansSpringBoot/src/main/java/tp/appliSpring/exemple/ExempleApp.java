@@ -18,6 +18,10 @@ public class ExempleApp {
 
 		Coordinateur coordinateurPrisEnChargeParSpring = contextSpring.getBean(Coordinateur.class);
 		coordinateurPrisEnChargeParSpring.calculerEtAfficher();
+
+		CoordinateurAvecInjectionParConstructeur coordinateurPrisEnChargeParSpringAvecInjectionConstructeur =
+				  contextSpring.getBean(CoordinateurAvecInjectionParConstructeur.class);
+		coordinateurPrisEnChargeParSpringAvecInjectionConstructeur.calculerEtAfficher();
 		
 		((AnnotationConfigApplicationContext) contextSpring).close();
 	}

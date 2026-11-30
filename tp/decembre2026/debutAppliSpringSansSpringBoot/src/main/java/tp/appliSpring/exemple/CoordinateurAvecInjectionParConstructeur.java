@@ -1,12 +1,22 @@
 package tp.appliSpring.exemple;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+@Component
+//@RequiredArgsConstructor(onConstructor_ = @__(@Autowired))
 public class CoordinateurAvecInjectionParConstructeur {
 	
-	private MonAfficheur monAfficheur; //référence vers afficheur à injecter
+	private /*final*/ MonAfficheur monAfficheur; //référence vers afficheur à injecter
 	
-	private MonCalculateur monCalculateur;//référence vers calculateur à injecter
-	
-	
+	private /*final*/ MonCalculateur monCalculateur;//référence vers calculateur à injecter
+
+
+
+	//version injectant par défaut les versions marquées vie @Primary
+	@Autowired
 	public CoordinateurAvecInjectionParConstructeur(
 			MonAfficheur monAfficheur, 
 			MonCalculateur monCalculateur) {
@@ -14,6 +24,23 @@ public class CoordinateurAvecInjectionParConstructeur {
 		this.monAfficheur = monAfficheur;
 		this.monCalculateur = monCalculateur;
 	}
+
+	public CoordinateurAvecInjectionParConstructeur(){
+		//constructeur inutile pour introduire de la zizanie
+	}
+
+
+	/*
+	//version injectant des versions spécifiques
+	public CoordinateurAvecInjectionParConstructeur(
+			@Qualifier("monAfficheurV2") MonAfficheur monAfficheur,
+			@Qualifier("monCalculateurDouble") MonCalculateur monCalculateur) {
+		super();
+		this.monAfficheur = monAfficheur;
+		this.monCalculateur = monCalculateur;
+	}
+	*/
+
 
 	public void calculerEtAfficher() {
 		double x=4;

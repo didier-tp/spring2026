@@ -5,7 +5,7 @@ import org.springframework.stereotype.Component;
 
 
 
-//@Component
+@Component
 public class MonAfficheurV2 implements MonAfficheur {
 
 	@Override
