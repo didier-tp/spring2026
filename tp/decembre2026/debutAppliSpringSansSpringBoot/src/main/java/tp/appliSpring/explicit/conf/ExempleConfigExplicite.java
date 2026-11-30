@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import tp.appliSpring.explicit.beans.*;
 
 @Configuration
+//@PropertySource("classpath:application.properties")
 @PropertySource("classpath:exemples.properties")
 public class ExempleConfigExplicite {
 
