@@ -5,11 +5,13 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Aspect
 @Component
 @Profile("perf")
+@Order(1)
 public class MyPerfLogAspect {
 
 	@Pointcut("execution(* tp.appliSpring.exemple.*.*(..))")
@@ -31,14 +33,20 @@ public class MyPerfLogAspect {
 	//@Around("annotAffPointcut()")
 	//@Around("surPackageExemple() && annotAffPointcut()")
 	//@Around("annotLogExecutionTimePointcut()")
-	@Around("surPackageExemple() || surPackageService()")
+	@Around("(surPackageExemple() || surPackageService()) && annotLogExecutionTimePointcut()")
 	public Object doPerfLog(ProceedingJoinPoint pjp) throws Throwable {
 		System.out.println("<< trace == debut == " + pjp.getSignature().toLongString() + " <<");
 		long td = System.nanoTime();
-		Object objRes = pjp.proceed();
-		long tf = System.nanoTime();
-		System.out.println(
-				">> trace == fin == " + pjp.getSignature().toShortString() + " [" + (tf - td) / 1000000.0 + " ms] >>");
+        Object objRes = null;
+
+        try {
+            objRes = pjp.proceed();
+			long tf = System.nanoTime();
+			System.out.println(
+					">> trace == fin == " + pjp.getSignature().toShortString() + " [" + (tf - td) / 1000000.0 + " ms] >>");
+        } catch (Throwable e) {
+			System.out.println("une execption a eu lieu , temp d'execution pas applicable (pas pertinent)");
+        }
 		return objRes;
 	}
 	
