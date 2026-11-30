@@ -7,7 +7,8 @@ import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-
+@Aspect
+@Component
 @Profile("perf")
 public class MyPerfLogAspect {
 
