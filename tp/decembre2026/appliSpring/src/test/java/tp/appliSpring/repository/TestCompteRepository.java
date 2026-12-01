@@ -45,13 +45,13 @@ public class TestCompteRepository {
     public void testCompteWithOperations(){
         //1 on insere comptes et quelques operations:
         CompteEntity cptXy = compteRepository.save(new CompteEntity(null,"compteXy",200.0));
-        OperationEntity op1 = new OperationEntity(null,"achat 1",-12.0, LocalDate.now());
+        OperationEntity op1 = new OperationEntity(null,"achat 1",-12.0, LocalDate.of(2026,11,01));
         op1.setCompte(cptXy);    operationRepository.save(op1);
-        OperationEntity op2 = new OperationEntity(null,"achat 2",-15.0, LocalDate.now());
+        OperationEntity op2 = new OperationEntity(null,"achat 2",-15.0, LocalDate.of(2026 , 11 , 15 ));
         op2.setCompte(cptXy);     operationRepository.save(op2);
 
         CompteEntity cptZz = compteRepository.save(new CompteEntity(null,"compteZz",300.0));
-        OperationEntity op3 = new OperationEntity(null,"achat 3",-42.0, LocalDate.now());
+        OperationEntity op3 = new OperationEntity(null,"achat 3",-42.0, LocalDate.of(2026 , 11 , 8 ));
         op3.setCompte(cptZz); operationRepository.save(op3);
 
         //2 on recherche un des comptes avec ses operations
@@ -60,6 +60,14 @@ public class TestCompteRepository {
         log.debug("cptXyRelu"+cptxyRelu);
         log.debug("operations de cptXyRelu:" + cptxyRelu.getOperations());
         assertTrue(cptxyRelu.getOperations().size()==2);
+
+        List<OperationEntity> operationsDuCompteXyEntre1erJanvierEt12Nov = operationRepository.findByCompteNumeroAndDateOpBetween(
+                cptXy.getNumero(),
+                LocalDate.of(2026,1,01) ,
+                LocalDate.of(2026,11,12));
+        log.debug("operationsDuCompteXyEntre1erJanvierEt12Nov:" + operationsDuCompteXyEntre1erJanvierEt12Nov);
+        assertTrue(operationsDuCompteXyEntre1erJanvierEt12Nov.size()==1);
+
     }
 
     @Test
