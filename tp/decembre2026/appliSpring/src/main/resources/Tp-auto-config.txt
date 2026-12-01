@@ -1,0 +1,11 @@
+1) créer un nouveau projet maven/spring "my-auto-config"
+2) my.auto.data SecurityParam/whiteList (liste d'url public / permitAll)
+                Preferences/newsTitle
+                           /newsUrl
+  my.auto.config.MyAutoSecurityConfig
+                .MyAutoPrefConfig
+ --------------
+ appliSpring , ajout dépendance maven "my-auto-config"
+ a) activation manuelle de la config (@Import)
+ b) activation automatique
+ c) activation conditionnée
