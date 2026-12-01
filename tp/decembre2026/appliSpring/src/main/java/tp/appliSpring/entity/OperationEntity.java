@@ -23,7 +23,8 @@ public class OperationEntity {
     private String label;
     
     private Double montant;
-    
+
+    @Column(name="date_op")
     private LocalDate dateOp;
     
     @ManyToOne
