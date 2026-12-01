@@ -5,10 +5,13 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
+import tp.appliSpring.criteria.SearchCriteria;
 import tp.appliSpring.entity.CompteEntity;
 import tp.appliSpring.entity.OperationEntity;
+import tp.appliSpring.specification.CompteEntitySpecification;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -54,5 +57,21 @@ public class TestCompteRepository {
         assertTrue(cptxyRelu.getOperations().size()==2);
     }
 
+    @Test
+    @Sql({"/import_comptes.sql"})
+    public void testComptesAvecSoldeMiniAndxxxWithSpecification(){
+
+        CompteEntitySpecification specSoldeMini =
+                new CompteEntitySpecification(new SearchCriteria("solde", ">", "99"));
+
+        CompteEntitySpecification specLabelComportantA =
+                new CompteEntitySpecification(new SearchCriteria("label", "~", "A"));
+
+        List<CompteEntity> compteAvecSoldeSuperieurA99EtComportantA = this.compteRepository.findAll(
+                Specification.where(specSoldeMini).and(specLabelComportantA));
+        assertTrue(compteAvecSoldeSuperieurA99EtComportantA.size()>=2);
+        log.debug("compteAvecSoldeSuperieurA99EtComportantA=" + compteAvecSoldeSuperieurA99EtComportantA);
+
+    }
 
 }
