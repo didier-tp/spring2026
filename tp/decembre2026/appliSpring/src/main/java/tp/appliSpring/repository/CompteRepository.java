@@ -1,5 +1,6 @@
 package tp.appliSpring.repository;
 
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import tp.appliSpring.entity.CompteEntity;
@@ -20,4 +21,7 @@ public interface CompteRepository extends JpaRepository<CompteEntity,Long> {
 
     //requete associée : @NamedQuery de nom CompteEntity.findWithOperations placé dans classe CompteEntity
     CompteEntity findWithOperations(long numCompte);
+
+    @EntityGraph("entity-graph-compte-operations")
+    CompteEntity findByNumero(long numCompte);
 }

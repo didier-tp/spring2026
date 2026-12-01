@@ -47,7 +47,8 @@ public class TestCompteRepository {
         op3.setCompte(cptZz); operationRepository.save(op3);
 
         //2 on recherche un des comptes avec ses operations
-        CompteEntity cptxyRelu = compteRepository.findWithOperations(cptXy.getNumero());
+        //CompteEntity cptxyRelu = compteRepository.findWithOperations(cptXy.getNumero());
+        CompteEntity cptxyRelu = compteRepository.findByNumero(cptXy.getNumero());
         log.debug("cptXyRelu"+cptxyRelu);
         log.debug("operations de cptXyRelu:" + cptxyRelu.getOperations());
         assertTrue(cptxyRelu.getOperations().size()==2);

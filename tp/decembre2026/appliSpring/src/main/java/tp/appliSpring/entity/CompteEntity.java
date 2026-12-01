@@ -15,6 +15,12 @@ import java.util.List;
            query="SELECT cpt FROM CompteEntity cpt LEFT JOIN FETCH cpt.operations WHERE cpt.numero = ?1")
 @Getter
 @Setter
+@NamedEntityGraph(name = "entity-graph-compte-operations",
+		attributeNodes = {
+				@NamedAttributeNode(value="operations"),
+				/*@NamedAttributeNode(value="clients"),*/
+		}
+)
 public class CompteEntity {
 
     @Id
