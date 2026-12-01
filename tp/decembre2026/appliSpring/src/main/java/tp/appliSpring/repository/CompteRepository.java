@@ -17,4 +17,7 @@ public interface CompteRepository extends JpaRepository<CompteEntity,Long> {
     //version avec nom de méthode quelconque et requete JPQL spécifique
     @Query("SELECT c FROM CompteEntity c WHERE c.solde >= :soldeMini AND c.solde <= :soldeMaxi")
     List<CompteEntity> findBySoldeEntreMinMax(double soldeMini, double soldeMaxi);
+
+    //requete associée : @NamedQuery de nom CompteEntity.findWithOperations placé dans classe CompteEntity
+    CompteEntity findWithOperations(long numCompte);
 }

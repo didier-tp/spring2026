@@ -8,7 +8,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 import tp.appliSpring.entity.CompteEntity;
+import tp.appliSpring.entity.OperationEntity;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -20,6 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class TestCompteRepository {
 
     private final CompteRepository compteRepository; //à tester
+    private final OperationRepository operationRepository;
 
     @Test
     @Sql({"/import_comptes.sql"}) //import_comptes.sql dans src/test/resources
@@ -29,5 +32,26 @@ public class TestCompteRepository {
         assertTrue(comptes.size()==4);
         log.debug("comptes (avec solde entre 100 et 600):="+comptes);
     }
+
+    @Test
+    public void testCompteWithOperations(){
+        //1 on insere comptes et quelques operations:
+        CompteEntity cptXy = compteRepository.save(new CompteEntity(null,"compteXy",200.0));
+        OperationEntity op1 = new OperationEntity(null,"achat 1",-12.0, LocalDate.now());
+        op1.setCompte(cptXy);    operationRepository.save(op1);
+        OperationEntity op2 = new OperationEntity(null,"achat 2",-15.0, LocalDate.now());
+        op2.setCompte(cptXy);     operationRepository.save(op2);
+
+        CompteEntity cptZz = compteRepository.save(new CompteEntity(null,"compteZz",300.0));
+        OperationEntity op3 = new OperationEntity(null,"achat 3",-42.0, LocalDate.now());
+        op3.setCompte(cptZz); operationRepository.save(op3);
+
+        //2 on recherche un des comptes avec ses operations
+        CompteEntity cptxyRelu = compteRepository.findWithOperations(cptXy.getNumero());
+        log.debug("cptXyRelu"+cptxyRelu);
+        log.debug("operations de cptXyRelu:" + cptxyRelu.getOperations());
+        assertTrue(cptxyRelu.getOperations().size()==2);
+    }
+
 
 }
