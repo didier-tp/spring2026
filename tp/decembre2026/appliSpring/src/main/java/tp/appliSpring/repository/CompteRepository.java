@@ -1,15 +1,20 @@
 package tp.appliSpring.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import tp.appliSpring.entity.CompteEntity;
+
+import java.util.List;
 
 public interface CompteRepository extends JpaRepository<CompteEntity,Long> {
     //principales méthodes héritées: .findById() , .save() , ...
 
-    /*
-    Ajouter dans CompteRepository une méthode permettant de rechercher les comptes dont le solde est entre une valeur mini et une valeur maxi.
-    On proposera deux versions de cette méthode :
-    - une première respectant les convention de nommage des méthodes pour une requête automatique
-    - une seconde codée avec @Query() et JpaQL
-    */
+
+    //version avec convention de nom de méthode et requête SQL généré/dérivée automatiquement
+    List<CompteEntity> findBySoldeBetween(double soldeMini, double soldeMaxi);
+
+
+    //version avec nom de méthode quelconque et requete JPQL spécifique
+    @Query("SELECT c FROM CompteEntity c WHERE c.solde >= :soldeMini AND c.solde <= :soldeMaxi")
+    List<CompteEntity> findBySoldeEntreMinMax(double soldeMini, double soldeMaxi);
 }
