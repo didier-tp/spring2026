@@ -9,6 +9,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.jdbc.Sql;
 import tp.appliSpring.criteria.SearchCriteria;
+import tp.appliSpring.dto.CompteEssentiel;
 import tp.appliSpring.entity.CompteEntity;
 import tp.appliSpring.entity.OperationEntity;
 import tp.appliSpring.specification.CompteEntitySpecification;
@@ -34,6 +35,10 @@ public class TestCompteRepository {
         List<CompteEntity> comptes = compteRepository.findBySoldeEntreMinMax(100,600);
         assertTrue(comptes.size()==4);
         log.debug("comptes (avec solde entre 100 et 600):="+comptes);
+
+        List<CompteEssentiel> comptesEssentiels = compteRepository.findComptesEssentielsBySoldeEntreMinMax(100,600);
+        assertTrue(comptesEssentiels.size()==4);
+        log.debug("comptesEssentiels (avec solde entre 100 et 600):="+comptesEssentiels);
     }
 
     @Test
