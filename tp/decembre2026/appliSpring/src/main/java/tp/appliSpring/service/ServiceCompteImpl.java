@@ -5,9 +5,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tp.appliSpring.entity.CompteEntity;
 import tp.appliSpring.entity.OperationEntity;
+import tp.appliSpring.exception.MyNotFoundException;
 import tp.appliSpring.repository.CompteRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -46,5 +48,12 @@ public class ServiceCompteImpl implements ServiceCompte{
 
         //CompteEntity cpt= compteRepository.findWithOperations(numCpt); //meilleur code (plus performant)
         return cpt.getOperations();
+    }
+
+    @Override
+    public CompteEntity searchById(long num) throws MyNotFoundException {
+        Optional<CompteEntity> optCpt = this.compteRepository.findById(num);
+        if(optCpt.isEmpty()) throw new MyNotFoundException("CompteEntity not found for num="+num);
+        return optCpt.get();
     }
 }
