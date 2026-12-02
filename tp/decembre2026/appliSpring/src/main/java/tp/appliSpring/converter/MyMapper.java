@@ -11,4 +11,6 @@ public interface MyMapper {
 
     public Compte compteEntityToCompte(CompteEntity source);
     public List<Compte> compteEntityListToCompteList(List<CompteEntity> source);
+
+    public CompteEntity compteToCompteEntity(Compte source);
 }

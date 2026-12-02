@@ -11,4 +11,7 @@ public interface ServiceCompte {
     void transfer(double montant, Long numCptDeb, Long numCptCred) throws RuntimeException;
     List<OperationEntity> getOperationsDuCompte(long numCpt);
     CompteEntity searchById(long num) throws MyNotFoundException;
+    void removeById(long num) throws MyNotFoundException;
+    void update(CompteEntity cptEntity) throws MyNotFoundException;
+
 }

@@ -56,4 +56,18 @@ public class ServiceCompteImpl implements ServiceCompte{
         if(optCpt.isEmpty()) throw new MyNotFoundException("CompteEntity not found for num="+num);
         return optCpt.get();
     }
+
+    @Override
+    public void removeById(long num) throws MyNotFoundException {
+        if(!this.compteRepository.existsById(num))
+            throw new MyNotFoundException("CompteEntity not found to delete for num="+num);
+        this.compteRepository.deleteById(num);
+    }
+
+    @Override
+    public void update(CompteEntity cptEntity) throws MyNotFoundException {
+        if(!this.compteRepository.existsById(cptEntity.getNumero()))
+            throw new MyNotFoundException("CompteEntity not found to update for num="+cptEntity.getNumero());
+        this.compteRepository.save(cptEntity);
+    }
 }
