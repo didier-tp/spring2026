@@ -8,7 +8,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import tp.appliSpring.entity.CompteEntity;
+import tp.appliSpring.entity.OperationEntity;
 import tp.appliSpring.repository.CompteRepository;
+import tp.appliSpring.repository.OperationRepository;
+
+import java.time.LocalDate;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ActiveProfiles({"reinitdb"})
 @SpringBootTest()
@@ -18,6 +25,7 @@ public class TestServiceCompte {
 
     private final ServiceCompte serviceCompte; //à tester
     private final CompteRepository compteRepository; //pour aider à tester rapidement en tp
+    private final OperationRepository operationRepository; //pour aider à tester rapidement en tp
 
     @Test
     public void testVirement() {
@@ -53,5 +61,23 @@ public class TestServiceCompte {
         //verifier -0 et +0 sur les différences de soldes sur A et B (rollback expected):
         Assertions.assertEquals(sA , sAapres,0.000001);
         Assertions.assertEquals(sB , sBapres,0.000001);
+    }
+
+
+    @Test
+    public void testOperationsDuCompte(){
+        CompteEntity cptXy = compteRepository.save(new CompteEntity(null,"compteXy",200.0));
+        OperationEntity op1 = new OperationEntity(null,"achat 1",-12.0, LocalDate.of(2026,11,01));
+        op1.setCompte(cptXy);    operationRepository.save(op1);
+        OperationEntity op2 = new OperationEntity(null,"achat 2",-15.0, LocalDate.of(2026 , 11 , 15 ));
+        op2.setCompte(cptXy);     operationRepository.save(op2);
+
+        CompteEntity cptZz = compteRepository.save(new CompteEntity(null,"compteZz",300.0));
+        OperationEntity op3 = new OperationEntity(null,"achat 3",-42.0, LocalDate.of(2026 , 11 , 8 ));
+        op3.setCompte(cptZz); operationRepository.save(op3);
+
+        List<OperationEntity> operations = serviceCompte.getOperationsDuCompte(cptXy.getNumero());
+        log.debug("operations du compte :" + operations);
+        assertTrue(operations.size()==2);
     }
 }

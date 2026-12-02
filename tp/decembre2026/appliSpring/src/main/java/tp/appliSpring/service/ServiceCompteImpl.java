@@ -4,7 +4,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tp.appliSpring.entity.CompteEntity;
+import tp.appliSpring.entity.OperationEntity;
 import tp.appliSpring.repository.CompteRepository;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -33,5 +36,15 @@ public class ServiceCompteImpl implements ServiceCompte{
             throw new RuntimeException("echec virement",e);
 //le rollback se fait de façon fiable car BankException hérite de RuntimeException
         }
+    }
+
+    @Override
+    @Transactional
+    public List<OperationEntity> getOperationsDuCompte(long numCpt) {
+        CompteEntity cpt= this.compteRepository.findById(numCpt).get();
+        cpt.getOperations().size();//bidouille pour remonter tout de suite les operations (même en mode lazy)
+
+        //CompteEntity cpt= compteRepository.findWithOperations(numCpt); //meilleur code (plus performant)
+        return cpt.getOperations();
     }
 }
