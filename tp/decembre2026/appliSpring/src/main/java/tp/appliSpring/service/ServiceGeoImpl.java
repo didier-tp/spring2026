@@ -13,7 +13,7 @@ public class ServiceGeoImpl implements ServiceGeo {
     @Scheduled(fixedRateString = "${spring.caching/myTTL:2000}") //2s par defaut
     public void resetCache(){
         //empty code , indirect effect with @CacheEvict
-        System.out.println("reset cache");
+       //System.out.println("reset cache");
     }
 
     @Override
