@@ -106,11 +106,6 @@
 			<scope>test</scope>
 		</dependency>
 
-		<dependency>
-			<groupId>org.springdoc</groupId>
-			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-			<version>3.1.1</version>
-		</dependency>
 	</dependencies>
 
 	<build>
@@ -137,6 +132,33 @@
 					</annotationProcessorPaths>
 				</configuration>
 			</plugin>
+			<!--
+			<plugin>
+				<groupId>org.openapitools</groupId>
+				<artifactId>openapi-generator-maven-plugin</artifactId>
+				<version>7.21.0</version>
+				<executions>
+					<execution>
+						<id>bank-api</id>
+						<goals>
+							<goal>generate</goal>
+						</goals>
+						<configuration>
+							<skipValidateSpec>true</skipValidateSpec>
+							<inputSpec>./src/api/bank-api.yaml</inputSpec>
+							<generatorName>spring</generatorName>
+							<apiPackage>tp.appliSpring.rest2</apiPackage>
+							<modelPackage>tp.appliSpring.dto2</modelPackage>
+							<configOptions>
+								<skipDefaultInterface>true</skipDefaultInterface>
+								<openApiNullable>false</openApiNullable>
+								<interfaceOnly>true</interfaceOnly>
+							</configOptions>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			-->
 		</plugins>
 	</build>
 

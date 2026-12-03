@@ -1,0 +1,123 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+  - url: http://localhost:8080/appliSpring
+    description: Generated server url
+paths:
+  /rest/bank-api/v1/comptes/{id}:
+    put:
+      tags:
+        - compte-rest-ctrl
+      operationId: putCompte
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Compte"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                $ref: "#/components/schemas/Compte"
+  /rest/bank-api/v1/comptes:
+    get:
+      tags:
+        - compte-rest-ctrl
+      operationId: getComptesByCriteria
+      parameters:
+        - name: soldeMini
+          in: query
+          required: false
+          schema:
+            type: number
+            format: double
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Compte"
+    post:
+      tags:
+        - compte-rest-ctrl
+      operationId: postCompte
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Compte"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: object
+  /rest/bank-api/v1/comptes/{num}:
+    get:
+      tags:
+        - compte-rest-ctrl
+      operationId: getCompteByNum
+      parameters:
+        - name: num
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                $ref: "#/components/schemas/Compte"
+  /rest/bank-api/v1/comptes/{numCompte}:
+    delete:
+      tags:
+        - compte-rest-ctrl
+      operationId: deleteCompteByNum
+      parameters:
+        - name: numCompte
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            "*/*":
+              schema:
+                type: object
+components:
+  schemas:
+    Compte:
+      type: object
+      properties:
+        numero:
+          type: integer
+          format: int64
+        label:
+          type: string
+        solde:
+          type: number
+          format: double
+          minimum: -99999
