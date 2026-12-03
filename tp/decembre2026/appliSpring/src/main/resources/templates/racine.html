@@ -3,7 +3,11 @@
      layout:decorate="~{_layout}" layout:fragment="content">
 
     <h1>calcul de racine carree</h1>
-    <p>x=<b><span th:utext="${x}"></span></b></p>
+    <form th:action="@{/site/basic/calculRacine}" method="GET">
+        <p>x=<b> <input name="x" th:value="${x}" /> </b></p>
+        <input type="submit" value="calculer racine" />
+    </form>
+
     <p>y=racine carree de x=<b><span th:utext="${y}"></span></b></p>
     <hr/> ...
 </div>
