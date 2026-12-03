@@ -1,0 +1,28 @@
+package tp.appliSpring.web;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.SessionAttributes;
+import tp.appliSpring.repository.CompteRepository;
+
+import java.time.LocalDateTime;
+
+@Controller
+@RequestMapping("/site/bank")
+@RequiredArgsConstructor
+public class BankController {
+
+    private final CompteRepository compteRepository;
+
+
+    @RequestMapping("/toListeComptes")
+    public String toListeCompte(Model model) {
+        model.addAttribute("listeComptes", compteRepository.findAll());
+        return "comptes";  //comptes.html
+    }
+
+}
