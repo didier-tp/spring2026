@@ -1,11 +1,13 @@
 package tp.appliSpring.web;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
+import org.springframework.web.bind.support.SessionStatus;
 
 import java.time.LocalDateTime;
 
@@ -17,6 +19,15 @@ public class BasicController {
     @ModelAttribute("x")
     public Double xInModel(){
         return 0.0;  // valeur par défaut au tout début
+    }
+
+    @RequestMapping("/endSession")
+    public String endSession(Model model, HttpSession session, SessionStatus sessionStatus) {
+    /* if(model.containsAttribute("customer"))
+        model.asMap().remove("customer"); */
+        session.invalidate();
+        sessionStatus.setComplete();
+        return "welcome";
     }
 
     @RequestMapping("/toWelcome")

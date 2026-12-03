@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.SessionAttributes;
 import tp.appliSpring.repository.CompteRepository;
+import tp.appliSpring.service.ServiceCompte;
 
 import java.time.LocalDateTime;
 
@@ -17,6 +18,19 @@ import java.time.LocalDateTime;
 public class BankController {
 
     private final CompteRepository compteRepository;
+    private final ServiceCompte serviceCompte;
+
+    @ModelAttribute("virementForm")
+    public VirementForm virementFormInModel(){
+        return new VirementForm();  // valeur par défaut au tout début
+    }
+
+    @RequestMapping("/toVirement")
+    public String toVirement(Model model,@ModelAttribute("virementForm") VirementForm virementForm) {
+        serviceCompte.transfer(virementForm.getMontant(),virementForm.getNumCptDeb(),virementForm.getNumCptCred());
+        model.addAttribute("listeComptes", compteRepository.findAll());
+        return "comptes";  //comptes.html
+    }
 
 
     @RequestMapping("/toListeComptes")
