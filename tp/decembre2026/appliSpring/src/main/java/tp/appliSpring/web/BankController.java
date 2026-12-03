@@ -26,7 +26,13 @@ public class BankController {
     }
 
     @RequestMapping("/toVirement")
-    public String toVirement(Model model,@ModelAttribute("virementForm") VirementForm virementForm) {
+    public String toVirement(Model model){
+        //...
+        return "virement"; //virement.html
+    }
+
+    @RequestMapping("/doVirement")
+    public String doVirement(Model model,@ModelAttribute("virementForm") VirementForm virementForm) {
         serviceCompte.transfer(virementForm.getMontant(),virementForm.getNumCptDeb(),virementForm.getNumCptCred());
         model.addAttribute("listeComptes", compteRepository.findAll());
         return "comptes";  //comptes.html
