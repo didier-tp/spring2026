@@ -26,13 +26,13 @@ public class BasicController {
     }
 
     @RequestMapping("/calculRacine")
-    public String calculRacine(Model model , @RequestParam(name="x",required = false) Double x) {
-        if(x!=null) {
-            model.addAttribute("x", x); //on remplace la valeur par défaut par la valeur saisie
+    public String calculRacine(Model model , @RequestParam(name="px",required = false) Double px) {
+        if(px!=null) {
+            model.addAttribute("x", px); //on remplace la valeur par défaut par la valeur saisie
         } else {
-            x = (Double) model.getAttribute("x");
+            px = (Double) model.getAttribute("x");
         }
-        Double y = Math.sqrt(x);
+        Double y = Math.sqrt(px);
         model.addAttribute("y", y);
         return "racine";
     }
