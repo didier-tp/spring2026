@@ -31,6 +31,31 @@ public class WithSecurityConfig {
     }
 
     @Bean
+    @Order(2)
+    public SecurityFilterChain siteFilterChain(HttpSecurity http) throws Exception {
+        return http.securityMatcher("/site/**")
+                .authorizeHttpRequests( auth ->
+                        auth.requestMatchers("/",
+                                        "/favicon.ico",
+                                        "/**/*.png",
+                                        "/**/*.gif",
+                                        "/**/*.svg",
+                                        "/**/*.jpg",
+                                        "/**/*.css",
+                                        "/**/*.map",
+                                        "/**/*.js").permitAll()
+                                .requestMatchers("/site/basic/toWelcome").permitAll()
+                                .requestMatchers("/site/basic/session-end").permitAll()
+                                .anyRequest().authenticated() )
+                .formLogin( formLogin -> formLogin.permitAll() )
+/*.formLogin( formLogin -> formLogin.loginPage("/login")
+.failureUrl("/login-error")
+.permitAll()*/
+                .csrf(Customizer.withDefaults())
+                .build();
+    }
+
+    @Bean
     @Order(99)
     protected SecurityFilterChain otherFilterChain(HttpSecurity http) throws Exception {
         return http.securityMatcher("/**")

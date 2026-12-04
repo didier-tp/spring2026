@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tp.appliSpring.converter.MyMapper;
@@ -53,7 +54,7 @@ public class CompteRestCtrl {
 
     //url : .../rest/api-bank/v1/comptes/1
     @DeleteMapping("/{numCompte}")
-    //@PreAuthorize("hasAuthority('SCOPE_resource.delete')")
+    @PreAuthorize("hasAuthority('SCOPE_resource.delete') or hasRole('ADMIN')")
     public ResponseEntity<?> deleteCompteByNum(@PathVariable("numCompte") long numCompte){
         serviceCompte.removeById(numCompte);
         return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
@@ -65,7 +66,7 @@ public class CompteRestCtrl {
     //appelé en mode POST
     //avec url = ...../rest/api-bank/v1/comptes
     //avec dans la partie "body" de la requête { "numero" : null , "label" : "…." , "solde" : 50.0 }
-    //@PreAuthorize("hasAuthority('SCOPE_resource.write') or hasRole('ADMIN') ")
+    @PreAuthorize("hasAuthority('SCOPE_resource.write') or hasRole('ADMIN') ")
     @PostMapping("")
     public ResponseEntity<?> postCompte(@Valid @RequestBody Compte obj) {
         CompteEntity cptEntity = myMapper.compteToCompteEntity(obj);
@@ -83,7 +84,7 @@ public class CompteRestCtrl {
     //avec url = ...../rest/api-bank/v1/comptes/1
     //avec dans la partie "body" de la requête { "id" : 1 , "label" : "..." , "solde" : 120.0  }
     @PutMapping("/{id}")
-    //@PreAuthorize("hasAuthority('SCOPE_resource.write')")
+    @PreAuthorize("hasAuthority('SCOPE_resource.write')")
     public ResponseEntity<Compte> putCompte(@RequestBody Compte obj,
                                             @PathVariable("id") Long idToUpdate) {
         obj.setNumero(idToUpdate);

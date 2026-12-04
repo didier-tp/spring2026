@@ -8,6 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
 @Slf4j
@@ -21,6 +23,12 @@ public class AppliSpringApplication {
 		return new SecurityParam("/public/p3");
 	}
 	 */
+
+	@Bean
+	public PasswordEncoder passwordEncoder() {
+		return new BCryptPasswordEncoder();
+		//or new BCryptPasswordEncoder(int strength) with strength between 4 and 31
+	}
 
 	public static void main(String[] args) {
 
