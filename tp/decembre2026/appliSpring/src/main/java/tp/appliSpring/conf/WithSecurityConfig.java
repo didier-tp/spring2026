@@ -1,5 +1,6 @@
 package tp.appliSpring.conf;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -9,12 +10,17 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @Profile("withSecurity")
 @EnableMethodSecurity() //pour demander à analyser les @PreAuthorize("hasAuthority ou hasRole)
 public class WithSecurityConfig {
+
+    @Autowired
+    private UserDetailsService userDetailsServiceLocal;
+
     @Bean
     @Order(1)
     protected SecurityFilterChain restFilterChain(HttpSecurity http) throws Exception {
@@ -34,6 +40,7 @@ public class WithSecurityConfig {
     @Order(2)
     public SecurityFilterChain siteFilterChain(HttpSecurity http) throws Exception {
         return http.securityMatcher("/site/**")
+                .userDetailsService(userDetailsServiceLocal)
                 .authorizeHttpRequests( auth ->
                         auth.requestMatchers("/",
                                         "/favicon.ico",
@@ -46,11 +53,15 @@ public class WithSecurityConfig {
                                         "/**/*.js").permitAll()
                                 .requestMatchers("/site/basic/toWelcome").permitAll()
                                 .requestMatchers("/site/basic/session-end").permitAll()
-                                .anyRequest().authenticated() )
-                .formLogin( formLogin -> formLogin.permitAll() )
-/*.formLogin( formLogin -> formLogin.loginPage("/login")
-.failureUrl("/login-error")
-.permitAll()*/
+                                //.requestMatchers("/site/bank/**").hasRole("CUSTOMER")
+                                .anyRequest().authenticated()
+                                 )
+                .formLogin( formLogin -> formLogin.loginPage("/site/basic/login")
+                        .failureUrl("/site/basic/login-error")
+                        .defaultSuccessUrl("/site/basic/toWelcome", false)
+                        .permitAll())
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.ALWAYS))
                 .csrf(Customizer.withDefaults())
                 .build();
     }
