@@ -26,13 +26,14 @@ public class CompteRestCtrl {
     private final ServiceCompte serviceCompte;
     private final MyMapper myMapper;
 
-    /*
+/*
     @GetMapping("/{num}")
     public Compte getCompteByNum(@PathVariable("num") Long num){
         //CompteEntity cptEntity = compteRepository.findById(num).get();
         CompteEntity cptEntity = serviceCompte.searchById(num);
         return myMapper.compteEntityToCompte(cptEntity);
     }*/
+
 
     @GetMapping("/{num}")
     public ResponseEntity<Compte> getCompteByNum(@PathVariable("num") Long num) {

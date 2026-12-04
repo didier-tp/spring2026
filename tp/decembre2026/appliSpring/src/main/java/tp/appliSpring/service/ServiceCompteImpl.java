@@ -1,5 +1,6 @@
 package tp.appliSpring.service;
 
+import io.micrometer.observation.annotation.Observed;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,6 +52,7 @@ public class ServiceCompteImpl implements ServiceCompte{
     }
 
     @Override
+    @Observed(name="compte.searchById") ////.../actuator/metrics/compte.searchById
     public CompteEntity searchById(long num) throws MyNotFoundException {
         Optional<CompteEntity> optCpt = this.compteRepository.findById(num);
         if(optCpt.isEmpty()) throw new MyNotFoundException("CompteEntity not found for num="+num);

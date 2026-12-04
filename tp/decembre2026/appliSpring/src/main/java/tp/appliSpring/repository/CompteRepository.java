@@ -1,5 +1,6 @@
 package tp.appliSpring.repository;
 
+import io.micrometer.observation.annotation.Observed;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -14,6 +15,7 @@ public interface CompteRepository extends JpaRepository<CompteEntity,Long> , Jpa
 
 
     //version avec convention de nom de méthode et requête SQL généré/dérivée automatiquement
+    @Observed(name = "compteRepository.findBySoldeBetween") //actuator/metrics/compteRepository.findBySoldeBetween
     List<CompteEntity> findBySoldeBetween(double soldeMini, double soldeMaxi);
 
 
