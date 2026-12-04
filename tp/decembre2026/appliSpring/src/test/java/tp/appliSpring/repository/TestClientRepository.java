@@ -9,6 +9,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import tp.appliSpring.entity.ClientEntity;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ActiveProfiles({"reinitdb"})
@@ -29,7 +31,7 @@ public class TestClientRepository {
         ClientEntity c2 = clientRepository.save(new ClientEntity(null,"p2","n2","a2","p2.n2@xyz.com" ,
                 passwordEncoder.encode("pwd2")));
 
-        ClientEntity cRelu = clientRepository.findByEmail("p1.n1@xyz.com");
+        ClientEntity cRelu = clientRepository.findByEmail("p1.n1@xyz.com").get(0);
         log.debug("cRelu="+cRelu + " avec password crypté : " + cRelu.getPassword());
         assertEquals("p1.n1@xyz.com",cRelu.getEmail());
     }

@@ -25,7 +25,7 @@ public class MyUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         //on considère de l'email est la valeur du username
-        ClientEntity clientEntity = clientRepository.findByEmail(username);
+        ClientEntity clientEntity = clientRepository.findByEmail(username).get(0);
         if(clientEntity==null){
             throw new UsernameNotFoundException(username + " not found");
         }
